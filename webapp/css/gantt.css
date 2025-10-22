@@ -1,0 +1,169 @@
+/* Gantt Chart Styles */
+
+.ganttHeader {
+	border-bottom: 2px solid #0070f2;
+	background-color: #f7f7f7;
+	padding: 0.5rem;
+}
+
+.ganttTaskHeader {
+	padding: 0.5rem;
+	border-right: 1px solid #d9d9d9;
+	display: flex;
+	align-items: center;
+}
+
+.ganttTimelineHeader {
+	background-color: #f7f7f7;
+	border-left: 1px solid #d9d9d9;
+}
+
+.ganttTimelineHeaderContent {
+	min-width: 100%;
+}
+
+.ganttMonthBox {
+	border-right: 1px solid #d9d9d9;
+	padding: 0.5rem;
+	background-color: #e8f0fe;
+}
+
+.ganttMonthLabel {
+	font-weight: bold;
+	font-size: 0.875rem;
+	color: #0070f2;
+}
+
+.ganttContainer {
+	border: 1px solid #d9d9d9;
+	border-radius: 4px;
+	background-color: white;
+}
+
+.ganttRow {
+	border-bottom: 1px solid #e0e0e0;
+	min-height: 60px;
+	transition: background-color 0.2s;
+}
+
+.ganttRow:hover {
+	background-color: #f5f5f5;
+}
+
+.ganttTaskCell {
+	padding: 0.75rem;
+	border-right: 1px solid #d9d9d9;
+	background-color: white;
+}
+
+.ganttTaskName {
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: #333;
+}
+
+.ganttAssignedTo {
+	font-size: 0.8125rem;
+	color: #666;
+}
+
+.ganttTimelineCell {
+	position: relative;
+	padding: 0.5rem 0;
+	background: repeating-linear-gradient(
+		90deg,
+		#fafafa,
+		#fafafa 30px,
+		#f0f0f0 30px,
+		#f0f0f0 60px
+	);
+	border-left: 1px solid #d9d9d9;
+}
+
+.ganttBarContainer {
+	position: relative;
+	display: inline-block;
+	height: 40px;
+	border-radius: 4px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+	transition: transform 0.2s, box-shadow 0.2s;
+	cursor: pointer;
+}
+
+.ganttBarContainer:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ganttBar {
+	height: 100%;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 0.5rem;
+}
+
+.ganttBar-pending {
+	background-color: #e76500;
+}
+
+.ganttBar-inProgress {
+	background-color: #0070f2;
+}
+
+.ganttBar-completed {
+	background-color: #30914c;
+}
+
+.ganttBarText {
+	color: white;
+	font-weight: bold;
+	font-size: 0.8125rem;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ganttLegend {
+	padding: 1rem;
+	background-color: #f7f7f7;
+	border-radius: 4px;
+	border: 1px solid #d9d9d9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.ganttTaskCell {
+		width: 200px !important;
+	}
+
+	.ganttTaskName,
+	.ganttAssignedTo {
+		font-size: 0.75rem;
+	}
+}
+
+/* Today indicator line (optional enhancement) */
+.ganttTodayLine {
+	position: absolute;
+	width: 2px;
+	height: 100%;
+	background-color: #bb0000;
+	z-index: 10;
+	top: 0;
+}
+
+/* Animation for new tasks */
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.ganttRow {
+	animation: slideIn 0.3s ease-out;
+}

@@ -1,0 +1,73 @@
+<mvc:View
+	controllerName="com.demo.myapp.controller.GanttChart"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	displayBlock="true">
+	<Page
+		id="ganttPage"
+		title="{i18n>ganttTitle}"
+		showNavButton="true"
+		navButtonPress=".onNavBack">
+		<content>
+			<VBox class="sapUiSmallMargin">
+				<HBox justifyContent="SpaceBetween" class="sapUiSmallMarginBottom">
+					<Title text="{i18n>ganttSubtitle}" level="H2"/>
+					<Button
+						text="{i18n>addTaskBtn}"
+						icon="sap-icon://add"
+						press=".onAddTask"
+						type="Emphasized"/>
+				</HBox>
+
+				<!-- Timeline Header -->
+				<HBox class="ganttHeader">
+					<VBox width="250px" class="ganttTaskHeader">
+						<Label text="{i18n>taskColumn}" design="Bold"/>
+					</VBox>
+					<VBox width="150px" class="ganttTaskHeader">
+						<Label text="{i18n>assignedToColumn}" design="Bold"/>
+					</VBox>
+					<ScrollContainer
+						horizontal="true"
+						vertical="false"
+						width="100%"
+						height="50px"
+						class="ganttTimelineHeader">
+						<HBox id="timelineHeader" class="ganttTimelineHeaderContent">
+							<!-- Timeline months will be generated dynamically -->
+						</HBox>
+					</ScrollContainer>
+				</HBox>
+
+				<!-- Tasks List -->
+				<ScrollContainer
+					horizontal="false"
+					vertical="true"
+					height="600px"
+					class="ganttContainer">
+					<VBox id="ganttRows">
+						<!-- Gantt rows will be generated dynamically -->
+					</VBox>
+				</ScrollContainer>
+
+				<!-- Legend -->
+				<HBox class="ganttLegend sapUiSmallMarginTop" justifyContent="Center">
+					<HBox alignItems="Center" class="sapUiTinyMarginEnd">
+						<core:Icon src="sap-icon://circle-task-2" color="#0070f2" class="sapUiTinyMarginEnd"/>
+						<Text text="{i18n>inProgress}"/>
+					</HBox>
+					<HBox alignItems="Center" class="sapUiTinyMarginEnd">
+						<core:Icon src="sap-icon://circle-task-2" color="#30914c" class="sapUiTinyMarginEnd"/>
+						<Text text="{i18n>completed}"/>
+					</HBox>
+					<HBox alignItems="Center">
+						<core:Icon src="sap-icon://circle-task-2" color="#e76500" class="sapUiTinyMarginEnd"/>
+						<Text text="{i18n>pending}"/>
+					</HBox>
+				</HBox>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

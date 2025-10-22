@@ -22,6 +22,13 @@
 						id="helloButton"
 						text="{formatter: 'formatter.formatValue', path: 'i18n>btnText'}"
 						press=".sayHello" />
+					<Button
+						id="ganttButton"
+						text="{i18n>ganttButton}"
+						icon="sap-icon://gantt-bars"
+						type="Emphasized"
+						press=".onNavigateToGantt"
+						class="sapUiTinyMarginTop" />
 				</additionalContent>
 			</IllustratedMessage>
 		</content>

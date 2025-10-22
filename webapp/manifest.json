@@ -56,6 +56,14 @@
 			}
 		},
 
+		"resources": {
+			"css": [
+				{
+					"uri": "css/gantt.css"
+				}
+			]
+		},
+
 		"routing": {
 			"config": {
 				"routerClass": "sap.m.routing.Router",
@@ -70,12 +78,21 @@
 					"pattern": "",
 					"name": "main",
 					"target": "main"
+				},
+				{
+					"pattern": "gantt",
+					"name": "gantt",
+					"target": "gantt"
 				}
 			],
 			"targets": {
 				"main": {
 					"id": "main",
 					"name": "Main"
+				},
+				"gantt": {
+					"id": "gantt",
+					"name": "GanttChart"
 				}
 			}
 		}
